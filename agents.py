@@ -3,30 +3,31 @@ from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from tools import web_search, scrape_url
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
+from config import GROQ_API_KEY
 
 llm = ChatGroq(
     model="llama-3.3-70b-versatile",
     temperature=0,
-    api_key=os.getenv("GROQ_API_KEY")
+    api_key=GROQ_API_KEY
 )
 
-#first Agent
+
+# first Agent
 def build_search_agent():
     return create_agent(
-        model = llm,
-        tools= [web_search]
+        model=llm,
+        tools=[web_search]
     )
 
-#second agent
+
+# second agent
 def build_readere_agent():
     return create_agent(
-        model = llm,
-        tools= [scrape_url]
+        model=llm,
+        tools=[scrape_url]
     )
+
 
 # Writer Chain
 writer_prompt = ChatPromptTemplate.from_messages([

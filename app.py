@@ -19,6 +19,7 @@ from agents import (
     writer_chain,
     critic_chain,
 )
+from config import GROQ_API_KEY, TAVILY_API_KEY
 
 # --------------------------------------------------------------------------- #
 # Page config
@@ -597,8 +598,8 @@ with st.sidebar:
 
     st.markdown("<hr/>", unsafe_allow_html=True)
     st.markdown('<div class="masthead-eyebrow">SYSTEM STATUS</div>', unsafe_allow_html=True)
-    tavily_ok = bool(os.getenv("TAVILY_API_KEY"))
-    groq_ok = bool(os.getenv("GROQ_API_KEY"))
+    tavily_ok = bool(TAVILY_API_KEY)
+    groq_ok = bool(GROQ_API_KEY)
     for name, ok in [("TAVILY_API_KEY", tavily_ok), ("GROQ_API_KEY", groq_ok)]:
         dot = "🟢" if ok else "🔴"
         st.markdown(
@@ -667,7 +668,7 @@ if run_clicked:
     if not topic or not topic.strip():
         st.warning("Give the desk a topic before running the pipeline.")
     elif not (tavily_ok and groq_ok):
-        st.error("Missing API keys. Check TAVILY_API_KEY and GROQ_API_KEY in your .env file.")
+        st.error("Missing API keys. Set TAVILY_API_KEY and GROQ_API_KEY in your .env file (local) or in the app's Secrets settings (Streamlit Cloud).")
     else:
         reset_run()
         st.session_state.running = True
