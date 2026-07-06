@@ -1,0 +1,28 @@
+# --- Core LangChain stack ---
+langchain
+langchain-core
+langchain-community
+langgraph
+
+# --- LLM provider (agents.py: ChatGroq) ---
+langchain-groq
+
+# --- Search + scraping (tools.py: TavilyClient, requests, BeautifulSoup) ---
+tavily-python
+requests
+beautifulsoup4
+lxml
+
+# --- Config / env ---
+python-dotenv
+
+# --- UI (app.py) ---
+streamlit
+
+# --- Output / formatting ---
+rich
+markdown
+
+# --- Schema / tokenization (used internally by langchain + agents) ---
+pydantic
+tiktoken
